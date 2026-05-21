@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      background:
+      linear-gradient(135deg,#0f172a,#111827,#1e293b);
+
+      color:white;
+      padding:20px;
+    }
+
+    .weather-card{
+      width:380px;
+
+      background:rgba(255,255,255,0.08);
+
+      border:1px solid rgba(255,255,255,0.1);
+
+      backdrop-filter:blur(14px);
+
+      border-radius:30px;
+
+      padding:35px;
+
+      text-align:center;
+
+      box-shadow:
+      0 0 30px rgba(0,0,0,0.3);
+    }
+
+    .weather-title{
+      font-size:32px;
+      margin-bottom:25px;
+      font-weight:600;
+    }
+
+    /* Search Box */
+
+    .search-box{
+      display:flex;
+      gap:12px;
+      margin-bottom:30px;
+    }
+
+    .search-box input{
+      flex:1;
+
+      padding:14px;
+
+      border:none;
+      outline:none;
+
+      border-radius:14px;
+
+      background:rgba(255,255,255,0.12);
+
+      color:white;
+
+      font-size:15px;
+    }
+
+    .search-box input::placeholder{
+      color:#d1d5db;
+    }
+
+    .search-box button{
+      padding:14px 18px;
+
+      border:none;
+
+      border-radius:14px;
+
+      background:#8b5cf6;
+
+      color:white;
+
+      cursor:pointer;
+
+      transition:0.3s;
+    }
+
+    .search-box button:hover{
+      background:#7c3aed;
+      transform:scale(1.05);
+    }
+
+    /* Weather Info */
+
+    .weather-icon{
+      width:120px;
+      margin:10px auto;
+    }
+
+    .temp{
+      font-size:60px;
+      font-weight:700;
+      margin-top:10px;
+    }
+
+    .city{
+      font-size:30px;
+      margin-top:5px;
+      font-weight:500;
+    }
+
+    /* Details */
+
+    .details{
+      display:flex;
+      justify-content:space-between;
+      gap:15px;
+      margin-top:35px;
+    }
+
+    .detail-box{
+      flex:1;
+
+      background:rgba(255,255,255,0.07);
+
+      padding:18px;
+
+      border-radius:20px;
+    }
+
+    .detail-box h3{
+      font-size:24px;
+      margin-bottom:5px;
+    }
+
+    .detail-box p{
+      color:#d1d5db;
+      font-size:14px;
+    }
+
+    @media(max-width:450px){
+
+      .weather-card{
+        width:100%;
+        padding:25px;
+      }
+
+      .search-box{
+        flex-direction:column;
+      }
+
+      .search-box button{
+        width:100%;
+      }
+
+      .details{
+        flex-direction:column;
+      }
+
+      .temp{
+        font-size:50px;
+      }
+
+      .city{
+        font-size:24px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="weather-card">
+
+    <h1 class="weather-title">
+      Weather App
+    </h1>
+
+    <!-- Search -->
+
+    <div class="search-box">
+
+      <input
+        type="text"
+        placeholder="Enter city name"
+        id="cityInput"
+      >
+
+      <button onclick="getWeather()">
+        Search
+      </button>
+
+    </div>
+
+    <!-- Weather Icon -->
+
+    <img
+      src="https://cdn-icons-png.flaticon.com/512/1163/1163661.png"
+      class="weather-icon"
+    >
+
+    <!-- Temperature -->
+
+    <h1 class="temp" id="temperature">
+      --°C
+    </h1>
+
+    <!-- City -->
+
+    <h2 class="city" id="cityName">
+      Search City
+    </h2>
+
+    <!-- Details -->
+
+    <div class="details">
+
+      <div class="detail-box">
+        <h3 id="humidity">--%</h3>
+        <p>Humidity</p>
+      </div>
+
+      <div class="detail-box">
+        <h3 id="wind">-- km/h</h3>
+        <p>Wind Speed</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    const apiKey =
+    "1b868f810006b559b259db0b2b2c3d0d";
+
+    async function getWeather(){
+
+      const city =
+      document.getElementById("cityInput").value;
+
+      if(city === ""){
+        alert("Please enter city name");
+        return;
+      }
+
+      const apiURL =
+      `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${apiKey}`;
+
+      const response = await fetch(apiURL);
+
+      const data = await response.json();
+
+      if(data.cod == "404"){
+        alert("City not found");
+        return;
+      }
+
+      document.getElementById("temperature").innerHTML =
+      Math.round(data.main.temp) + "°C";
+
+      document.getElementById("cityName").innerHTML =
+      data.name;
+
+      document.getElementById("humidity").innerHTML =
+      data.main.humidity + "%";
+
+      document.getElementById("wind").innerHTML =
+      data.wind.speed + " km/h";
+    }
+
+  </script>
+
+</body>
+</html>
